@@ -20,8 +20,8 @@ public class UserService {
 	@Autowired
 	private CandidateRepository canRepo;
 	
-	public User addUser(User user)
-	{
+	public User addUser(User user) {
+        Objects.requireNonNull(user, "user cannot be null");
 		user.setRole("ROLE_NORMAL");
 		
 		return this.userRepo.save(user);
@@ -42,8 +42,8 @@ public class UserService {
 		this.userRepo.deleteById(id);
 	}
 	
-	public User getUserByEmail(String email)
-	{
+	public User getUserByEmail(String email) {
+        Objects.requireNonNull(email, "email cannot be null");
 		return this.userRepo.getUserByEmail(email);
 	}
 	

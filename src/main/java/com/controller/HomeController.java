@@ -13,8 +13,8 @@ public class HomeController {
 	
 	
 	@GetMapping("/")
-	public String home(Model m)
-	{
+	public String home(Model m) {
+        Objects.requireNonNull(m, "m cannot be null");
 		m.addAttribute("title","HOME");
 		return "home";
 	}

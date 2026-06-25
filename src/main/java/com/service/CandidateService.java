@@ -15,8 +15,8 @@ public class CandidateService {
 	@Autowired
 	private CandidateRepository canRepo;
 	
-	public Candidate addCandidate(Candidate can)
-	{
+	public Candidate addCandidate(Candidate can) {
+        Objects.requireNonNull(can, "can cannot be null");
 		
 		return this.canRepo.save(can);
 	}
@@ -37,8 +37,8 @@ public class CandidateService {
 		this.canRepo.deleteById( id);
 	}
 	
-	public int getNumOfVotes(String candidate)
-	{
+	public int getNumOfVotes(String candidate) {
+        Objects.requireNonNull(candidate, "candidate cannot be null");
 		return this.canRepo.getNumOfVotes(candidate);
 	}
 
